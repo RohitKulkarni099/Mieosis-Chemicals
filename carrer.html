@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Careers | Meiosis Chemicals</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at top right, #e0f2ff, transparent 45%),
+                radial-gradient(circle at bottom left, #dcfce7, transparent 40%),
+                #f8fafc;
+            color: #0f172a;
+            line-height: 1.7;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ================= HEADER ================= */
+        .header {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+        }
+
+        .logo {
+            height: 30px;
+            width: 90px;
+        }
+
+        nav a {
+            margin-left: 26px;
+            font-size: 14px;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #06b6d4, #22c55e);
+            transition: 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ===============================
+   HEADER DROPDOWN – CLEAN & STABLE
+================================ */
+
+        .nav {
+            position: relative;
+        }
+
+        .nav-item {
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-item>a {
+            padding: 8px 4px;
+        }
+
+        /* Dropdown box */
+        .dropdown {
+            position: absolute;
+            top: 120%;
+            left: 0;
+            min-width: 240px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(14px);
+            border-radius: 16px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.15);
+            padding: 12px 0;
+
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px);
+            transition: all 0.35s ease;
+            z-index: 999;
+        }
+
+        /* Dropdown links */
+        .dropdown a {
+            display: block;
+            padding: 10px 22px;
+            font-size: 14px;
+            color: #0f172a;
+            white-space: nowrap;
+            transition: background 0.3s;
+        }
+
+        .dropdown a:hover {
+            background: linear-gradient(90deg, #06b6d4, #22c55e);
+            color: #022c22;
+        }
+
+        /* Hover open */
+        .nav-item:hover>.dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* JS open (CLICK ke baad) */
+        .nav-item.keep-open>.dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+
+
+        /* ================= CAREER HERO ================= */
+        .career-hero {
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+
+        .career-hero h1 {
+            font-size: 44px;
+            background: linear-gradient(90deg, #0ea5e9, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeUp 1s ease;
+        }
+
+        .career-hero p {
+            max-width: 700px;
+            margin: 18px auto 0;
+            font-size: 15px;
+            color: #475569;
+        }
+
+        /* ================= WHY WORK WITH US ================= */
+        .why-career {
+            padding-bottom: 120px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .career-card {
+            padding: 44px 32px;
+            border-radius: 28px;
+            background: #ffffff;
+            text-align: center;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.08);
+            transition: 0.45s;
+            animation: fadeUp 1.2s ease;
+        }
+
+        .career-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #06b6d4, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .career-card p {
+            font-size: 14px;
+            color: #475569;
+        }
+
+        .career-card:hover {
+            transform: translateY(-14px);
+            box-shadow: 0 45px 90px rgba(6, 182, 212, 0.25);
+        }
+
+        /* ================= OPEN POSITIONS ================= */
+        .openings {
+            padding: 120px 0;
+            background: linear-gradient(180deg, #ffffff, #f8fafc);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 70px;
+            background: linear-gradient(90deg, #0f172a, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .job-list {
+            display: grid;
+            gap: 28px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .job-card {
+            padding: 36px 34px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.08);
+            transition: 0.4s;
+            animation: fadeUp 1.3s ease;
+        }
+
+        .job-card h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .job-card p {
+            font-size: 14px;
+            color: #475569;
+            margin-bottom: 14px;
+        }
+
+        .job-card span {
+            font-size: 13px;
+            color: #22c55e;
+            font-weight: 500;
+        }
+
+        .job-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 40px 80px rgba(34, 197, 94, 0.25);
+        }
+
+        /* ================= APPLY SECTION ================= */
+        .apply {
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .apply-box {
+            max-width: 700px;
+            margin: auto;
+            padding: 60px;
+            border-radius: 30px;
+            background: linear-gradient(135deg,
+                    rgba(6, 182, 212, 0.15),
+                    rgba(34, 197, 94, 0.15));
+            backdrop-filter: blur(18px);
+            box-shadow: 0 40px 90px rgba(0, 0, 0, 0.15);
+            animation: fadeUp 1.4s ease;
+        }
+
+        .apply-box h2 {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .apply-box p {
+            font-size: 14px;
+            color: #475569;
+            margin-bottom: 26px;
+        }
+
+        .apply-box a {
+            display: inline-block;
+            padding: 14px 38px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 500;
+            background: linear-gradient(90deg, #06b6d4, #22c55e);
+            color: #022c22;
+            box-shadow: 0 14px 40px rgba(34, 197, 94, 0.35);
+            transition: 0.35s;
+        }
+
+        .apply-box a:hover {
+            transform: translateY(-4px);
+        }
+
+        /* ================= FOOTER ================= */
+        .footer {
+            background: linear-gradient(180deg, #ecfeff, #f8fafc);
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 13px;
+            color: #475569;
+        }
+
+        /* ================= ANIMATION ================= */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media(max-width:900px) {
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .career-hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container nav">
+
+            <img class="logo" src="../Images & Pdf/Logo_old.png" alt="logo">
+
+            <nav class="main-nav">
+
+                <div class="nav-item">
+                    <a href="index.html">Home</a>
+                </div>
+
+                <div class="nav-item">
+                    <a href="about.html">About</a>
+                    <div class="dropdown">
+                        <a href="about.html#mission">Our Mission</a>
+                        <a href="about.html#vision">Our Vision</a>
+                        <a href="about.html#leadership">Leadership</a>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="products.html">Industries We Serve</a>
+                    <div class="dropdown">
+
+                        <div class="sub-item">
+                            <a href="products.html#oil-gas">Oil & Gas</a>
+                            <div class="sub-dropdown">
+                                <a href="#">Upstream Chemicals</a>
+                                <a href="#">Downstream Additives</a>
+                            </div>
+                        </div>
+
+                        <div class="sub-item">
+                            <a href="products.html#water-treatment">Water Treatment</a>
+                            <div class="sub-dropdown">
+                                <a href="#">RO Chemicals</a>
+                                <a href="#">Waste Water Solutions</a>
+                            </div>
+                        </div>
+
+                        <a href="products.html#specialty">Specialty Chemicals</a>
+                        <a href="products.html#polymers">Polymers</a>
+                        <a href="products.html#pharma">Pharmaceuticals</a>
+
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="global.html">Overview</a>
+                    <div class="dropdown">
+                        <a href="global.html#network">Our Network</a>
+                        <a href="global.html#presence">Global Presence</a>
+                        <a href="global.html#certifications">Certifications</a>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="./carrer.html">Career</a>
+                </div>
+
+                <div class="nav-item">
+                    <a href="./Contact.html">Contact</a>
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+    <section class="career-hero">
+        <div class="container">
+            <h1>Build Your Career with Meiosis Chemicals</h1>
+            <p>
+                Join a team driven by innovation, sustainability and scientific excellence.
+                At Meiosis Chemicals, your ideas shape the future of chemistry.
+            </p>
+        </div>
+    </section>
+
+    <section class="why-career">
+        <div class="container grid-3">
+            <div class="career-card">
+                <h3>Innovation Culture</h3>
+                <p>Work on cutting-edge chemical technologies with a strong R&D focus.</p>
+            </div>
+            <div class="career-card">
+                <h3>Growth Opportunities</h3>
+                <p>Continuous learning, skill development and long-term career growth.</p>
+            </div>
+            <div class="career-card">
+                <h3>Ethical Workplace</h3>
+                <p>Safe, inclusive and sustainability-driven work environment.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="openings">
+        <div class="container">
+            <h2 class="section-title">Current Openings</h2>
+
+            <div class="job-list">
+                <div class="job-card">
+                    <h4>Chemical Research Scientist</h4>
+                    <p>Responsible for R&D activities, product development and laboratory innovation.</p>
+                    <span>Location: Maharashtra | Experience: 3–6 Years</span>
+                </div>
+
+                <div class="job-card">
+                    <h4>Production & Plant Engineer</h4>
+                    <p>Manage manufacturing operations with a focus on quality and safety.</p>
+                    <span>Location: Maharashtra | Experience: 4–8 Years</span>
+                </div>
+
+                <div class="job-card">
+                    <h4>Quality Control Executive</h4>
+                    <p>Ensure compliance with global quality standards and regulatory requirements.</p>
+                    <span>Location: Maharashtra | Experience: 2–5 Years</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="apply">
+        <div class="container apply-box">
+            <h2>Ready to Join Us?</h2>
+            <p>
+                Send your resume and cover letter to our HR team.
+                We are always looking for passionate professionals.
+            </p>
+            <a href="mailto:hr@meiosischemicals.com">Apply Now</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Copyright© 2026 Meiosis Chemicals. All Rights Reserved | Code Universe Technology</p>
+    </footer>
+
+</body>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const dropdownLinks = document.querySelectorAll(".dropdown a");
+
+        dropdownLinks.forEach(link => {
+            link.addEventListener("click", function () {
+
+                const parent = this.closest(".nav-item");
+                if (!parent) return;
+
+                parent.classList.add("keep-open");
+
+                setTimeout(() => {
+                    parent.classList.remove("keep-open");
+                }, 2000); // 2 seconds open
+            });
+        });
+
+    });
+</script>
+
+
+</html>

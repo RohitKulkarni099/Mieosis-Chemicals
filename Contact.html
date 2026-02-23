@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us | Meiosis Chemicals</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at top right, #e0f2ff, transparent 45%),
+                radial-gradient(circle at bottom left, #dcfce7, transparent 40%),
+                #f8fafc;
+            color: #0f172a;
+            line-height: 1.7;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* ================= HEADER ================= */
+        .header {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+        }
+
+        .logo {
+            height: 30px;
+            width: 90px;
+        }
+
+        nav a {
+            margin-left: 26px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #0f172a;
+            position: relative;
+            text-decoration: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #06b6d4, #22c55e);
+            transition: 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ===============================
+   HEADER DROPDOWN – CLEAN & STABLE
+================================ */
+
+        .nav {
+            position: relative;
+        }
+
+        .nav-item {
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-item>a {
+            padding: 8px 4px;
+        }
+
+        /* Dropdown box */
+        .dropdown {
+            position: absolute;
+            top: 120%;
+            left: 0;
+            min-width: 240px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(14px);
+            border-radius: 16px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.15);
+            padding: 12px 0;
+
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px);
+            transition: all 0.35s ease;
+            z-index: 999;
+        }
+
+        /* Dropdown links */
+        .dropdown a {
+            display: block;
+            padding: 10px 22px;
+            font-size: 14px;
+            color: #0f172a;
+            white-space: nowrap;
+            transition: background 0.3s;
+        }
+
+        .dropdown a:hover {
+            background: linear-gradient(90deg, #06b6d4, #22c55e);
+            color: #022c22;
+        }
+
+        /* Hover open */
+        .nav-item:hover>.dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* JS open (CLICK ke baad) */
+        .nav-item.keep-open>.dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+
+        /* ================= CONTACT HERO ================= */
+        .contact-hero {
+            padding: 110px 0 70px;
+            text-align: center;
+        }
+
+        .contact-hero h1 {
+            font-size: 44px;
+            background: linear-gradient(90deg, #0ea5e9, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeUp 1s ease;
+        }
+
+        .contact-hero p {
+            max-width: 600px;
+            margin: 18px auto 0;
+            font-size: 15px;
+            color: #475569;
+        }
+
+        /* ================= CONTACT GRID ================= */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            padding-bottom: 120px;
+            align-items: stretch;
+        }
+
+        /* ================= CONTACT INFO ================= */
+        .contact-info {
+            padding: 50px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.1);
+            animation: fadeUp 1.2s ease;
+        }
+
+        .contact-info h3 {
+            font-size: 26px;
+            margin-bottom: 22px;
+            background: linear-gradient(90deg, #06b6d4, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .info-item {
+            margin-bottom: 22px;
+            font-size: 14px;
+            color: #334155;
+        }
+
+        .info-item strong {
+            color: #0f172a;
+        }
+
+        /* ================= CONTACT FORM ================= */
+        .contact-form {
+            padding: 50px;
+            border-radius: 30px;
+            background: #ffffff;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.08);
+            animation: fadeUp 1.4s ease;
+        }
+
+        .contact-form h3 {
+            font-size: 26px;
+            margin-bottom: 22px;
+            color: #0f172a;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: #22c55e;
+        }
+
+        .contact-form button {
+            padding: 14px 36px;
+            border-radius: 999px;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            background: linear-gradient(90deg, #06b6d4, #22c55e);
+            color: #022c22;
+            box-shadow: 0 14px 40px rgba(34, 197, 94, 0.35);
+            transition: 0.35s;
+        }
+
+        .contact-form button:hover {
+            transform: translateY(-4px);
+        }
+
+        /* ================= MAP ================= */
+        .map-section {
+            padding-bottom: 120px;
+        }
+
+        .map-box {
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 40px 90px rgba(0, 0, 0, 0.15);
+        }
+
+        .map-box iframe {
+            width: 100%;
+            height: 420px;
+            border: none;
+        }
+
+        /* ================= FOOTER ================= */
+        .footer {
+            background: linear-gradient(180deg, #ecfeff, #f8fafc);
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 13px;
+            color: #475569;
+        }
+
+        /* ================= ANIMATION ================= */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media(max-width:900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container nav">
+
+            <img class="logo" src="../Images & Pdf/Logo_old.png" alt="logo">
+
+            <nav class="main-nav">
+
+                <div class="nav-item">
+                    <a href="index.html">Home</a>
+                </div>
+
+                <div class="nav-item">
+                    <a href="about.html">About</a>
+                    <div class="dropdown">
+                        <a href="about.html#mission">Our Mission</a>
+                        <a href="about.html#vision">Our Vision</a>
+                        <a href="about.html#leadership">Leadership</a>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="products.html">Industries We Serve</a>
+                    <div class="dropdown">
+
+                        <div class="sub-item">
+                            <a href="products.html#oil-gas">Oil & Gas</a>
+                            <div class="sub-dropdown">
+                                <a href="#">Upstream Chemicals</a>
+                                <a href="#">Downstream Additives</a>
+                            </div>
+                        </div>
+
+                        <div class="sub-item">
+                            <a href="products.html#water-treatment">Water Treatment</a>
+                            <div class="sub-dropdown">
+                                <a href="#">RO Chemicals</a>
+                                <a href="#">Waste Water Solutions</a>
+                            </div>
+                        </div>
+
+                        <a href="products.html#specialty">Specialty Chemicals</a>
+                        <a href="products.html#polymers">Polymers</a>
+                        <a href="products.html#pharma">Pharmaceuticals</a>
+
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="global.html">Overview</a>
+                    <div class="dropdown">
+                        <a href="global.html#network">Our Network</a>
+                        <a href="global.html#presence">Global Presence</a>
+                        <a href="global.html#certifications">Certifications</a>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="./carrer.html">Career</a>
+                </div>
+
+                <div class="nav-item">
+                    <a href="./Contact.html">Contact</a>
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+    <section class="contact-hero">
+        <div class="container">
+            <h1>Get in Touch with Meiosis Chemicals</h1>
+            <p>
+                We’d love to hear from you. Reach out for business inquiries,
+                partnerships or technical support.
+            </p>
+        </div>
+    </section>
+
+    <section class="container contact-grid">
+        <div class="contact-info">
+            <h3>Contact Information</h3>
+            <div class="info-item">
+                <strong>Address:</strong><br>
+                Meiosis Chemicals Pvt. Ltd., Maharashtra, India
+            </div>
+            <div class="info-item">
+                <strong>Email:</strong><br>
+                info@meiosischemicals.com
+            </div>
+            <div class="info-item">
+                <strong>Phone:</strong><br>
+                +91 XXXXX XXXXX
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <h3>Send Us a Message</h3>
+            <input type="text" placeholder="Your Name">
+            <input type="email" placeholder="Your Email">
+            <input type="text" placeholder="Subject">
+            <textarea rows="5" placeholder="Your Message"></textarea>
+            <button>Submit Message</button>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <div class="container map-box">
+            <iframe src="https://www.google.com/maps?q=17.3624375,74.1045625&z=17&output=embed" loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Copyright© 2026 Meiosis Chemicals. All Rights Reserved | Code Universe Technology</p>
+    </footer>
+
+</body>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const dropdownLinks = document.querySelectorAll(".dropdown a");
+
+        dropdownLinks.forEach(link => {
+            link.addEventListener("click", function () {
+
+                const parent = this.closest(".nav-item");
+                if (!parent) return;
+
+                parent.classList.add("keep-open");
+
+                setTimeout(() => {
+                    parent.classList.remove("keep-open");
+                }, 2000); // 2 seconds open
+            });
+        });
+
+    });
+</script>
+
+</html>

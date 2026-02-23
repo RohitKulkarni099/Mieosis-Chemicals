@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meiosis Chemicals | Global Specialty Chemicals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<style>
+    /* ===============================
+   RESET & BASE
+================================ */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        background:
+            radial-gradient(circle at top right, #e0f2ff, transparent 45%),
+            radial-gradient(circle at bottom left, #dcfce7, transparent 40%),
+            #f8fafc;
+        color: #0f172a;
+        line-height: 1.7;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    /* ===============================
+   HEADER – PREMIUM GLASS
+================================ */
+    .header {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(14px);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    /* ===============================
+   NAV LAYOUT
+================================ */
+    .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 0;
+    }
+
+    .logo {
+        height: 30px;
+        width: 90px;
+    }
+
+    .main-nav {
+        display: flex;
+        align-items: center;
+    }
+
+    /* ===============================
+   NAV LINKS
+================================ */
+    .nav-item {
+        position: relative;
+        margin-left: 26px;
+    }
+
+    .nav-item>a {
+        font-size: 14px;
+        font-weight: 500;
+        color: #0f172a;
+        text-decoration: none;
+        position: relative;
+    }
+
+    /* UNDERLINE ANIMATION */
+    .nav-item>a::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #06b6d4, #22c55e);
+        transition: 0.3s;
+    }
+
+    .nav-item>a:hover::after {
+        width: 100%;
+    }
+
+    /* ===============================
+   HEADER DROPDOWN – CLEAN & STABLE
+================================ */
+
+    .nav {
+        position: relative;
+    }
+
+    .nav-item {
+        position: relative;
+        display: inline-block;
+    }
+
+    .nav-item>a {
+        padding: 8px 4px;
+    }
+
+    /* Dropdown box */
+    .dropdown {
+        position: absolute;
+        top: 120%;
+        left: 0;
+        min-width: 240px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(14px);
+        border-radius: 16px;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.15);
+        padding: 12px 0;
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(15px);
+        transition: all 0.35s ease;
+        z-index: 999;
+    }
+
+    /* Dropdown links */
+    .dropdown a {
+        display: block;
+        padding: 10px 22px;
+        font-size: 14px;
+        color: #0f172a;
+        white-space: nowrap;
+        transition: background 0.3s;
+    }
+
+    .dropdown a:hover {
+        background: linear-gradient(90deg, #06b6d4, #22c55e);
+        color: #022c22;
+    }
+
+    /* Hover open */
+    .nav-item:hover>.dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    /* JS open (CLICK ke baad) */
+    .nav-item.keep-open>.dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    /* ===============================
+   RESPONSIVE (DESKTOP SAFE)
+================================ */
+    @media (max-width: 900px) {
+        .main-nav {
+            display: none;
+        }
+    }
+
+
+    /* ===============================
+   HERO (SCIENCE PREMIUM)
+================================ */
+    .hero {
+        position: relative;
+        height: 95vh;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .hero-slider {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+    }
+
+    .slide {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transition: opacity 1.8s ease, transform 9s linear;
+        transform: scale(1);
+    }
+
+    .slide.active {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+
+    .slide::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg,
+                rgba(15, 23, 42, 0.55),
+                rgba(15, 23, 42, 0.35));
+    }
+
+    /* ===============================
+   HERO CONTENT
+================================ */
+    .hero-content {
+        max-width: 680px;
+        padding: 48px;
+        border-radius: 26px;
+        background: rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 40px 90px rgba(0, 0, 0, 0.25);
+        animation: fadeUp 1.4s ease;
+    }
+
+    .hero-content h2 {
+        font-size: 48px;
+        line-height: 1.15;
+        font-weight: 700;
+        background: linear-gradient(90deg, #ecfeff, #a7f3d0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content p {
+        margin: 22px 0 32px;
+        font-size: 15px;
+        color: #f8fafc;
+    }
+
+    /* ===============================
+   BUTTONS (NEW STYLE)
+================================ */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 34px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 500;
+        transition: 0.35s;
+    }
+
+    .btn.primary {
+        background: linear-gradient(90deg, #06b6d4, #22c55e);
+        color: #022c22;
+        box-shadow: 0 14px 40px rgba(34, 197, 94, 0.35);
+    }
+
+    .btn.primary:hover {
+        transform: translateY(-4px);
+    }
+
+    .btn.outline {
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        color: #ffffff;
+        margin-left: 14px;
+    }
+
+    .btn.outline:hover {
+        background: #ffffff;
+        color: #022c22;
+    }
+
+    /* ===============================
+   STATS (FLOATING CARDS)
+================================ */
+    .stats {
+        padding: 110px 0;
+    }
+
+    .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 34px;
+    }
+
+    .stat {
+        text-align: center;
+        padding: 46px 30px;
+        border-radius: 28px;
+        background: #ffffff;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+        transition: 0.4s;
+    }
+
+    .stat:hover {
+        transform: translateY(-14px);
+    }
+
+    .stat h3 {
+        font-size: 48px;
+        color: #06b6d4;
+    }
+
+    .stat p {
+        font-size: 14px;
+        color: #475569;
+    }
+
+    /* ===============================
+   ABOUT HOME SECTION
+================================ */
+    .about-home {
+        padding: 120px 0;
+        background: linear-gradient(180deg, #ffffff, #f8fafc);
+    }
+
+    .about-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 60px;
+        align-items: center;
+    }
+
+    .section-title.left {
+        text-align: left;
+        margin-bottom: 30px;
+    }
+
+    .about-text p {
+        margin-bottom: 18px;
+        font-size: 15px;
+        color: #334155;
+        line-height: 1.8;
+    }
+
+    .about-highlight {
+        display: grid;
+        gap: 26px;
+    }
+
+    .highlight-box {
+        padding: 32px;
+        border-radius: 26px;
+        background: #ffffff;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+        transition: 0.4s;
+    }
+
+    .highlight-box h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+        background: linear-gradient(90deg, #06b6d4, #22c55e);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .highlight-box p {
+        font-size: 14px;
+        color: #475569;
+    }
+
+    .highlight-box:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 40px 90px rgba(6, 182, 212, 0.25);
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px) {
+        .about-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* ===============================
+   MEIOSIS INSIGHTS – GLASS BLOCKS
+================================ */
+    .meiosis-insights {
+        padding: 100px 0;
+        background: linear-gradient(180deg, #f8fafc, #ffffff);
+    }
+
+    .meiosis-insights .section-title {
+        text-align: center;
+        font-size: 36px;
+        margin-bottom: 70px;
+        background: linear-gradient(90deg, #0ea5e9, #22d3ee);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .insight-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+    }
+
+    .insight-card {
+        padding: 38px 30px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 20px 45px rgba(2, 6, 23, 0.08);
+        border-left: 4px solid #22c55e;
+        transform: translateY(40px);
+        opacity: 0;
+        animation: insightFade 0.8s ease forwards;
+    }
+
+    .insight-card:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    .insight-card:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .insight-card:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    .insight-card:nth-child(4) {
+        animation-delay: 0.4s;
+    }
+
+    .insight-card:nth-child(5) {
+        animation-delay: 0.5s;
+    }
+
+    .insight-card:nth-child(6) {
+        animation-delay: 0.6s;
+    }
+
+    .insight-card h4 {
+        font-size: 18px;
+        margin-bottom: 12px;
+        color: #020617;
+    }
+
+    .insight-card p {
+        font-size: 14px;
+        line-height: 1.7;
+        color: #475569;
+    }
+
+    .insight-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 30px 70px rgba(56, 189, 248, 0.25);
+    }
+
+    /* Animation */
+    @keyframes insightFade {
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+        .insight-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+
+    /* ===============================
+   WHY US
+================================ */
+    .why {
+        padding: 120px 0;
+        background:
+            linear-gradient(180deg, #f8fafc, #ffffff);
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 40px;
+        margin-bottom: 70px;
+        background: linear-gradient(90deg, #0f172a, #06b6d4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .card {
+        padding: 50px 34px;
+        border-radius: 30px;
+        background: #ffffff;
+        text-align: center;
+        box-shadow: 0 35px 70px rgba(0, 0, 0, 0.08);
+        transition: 0.45s;
+    }
+
+    .card:hover {
+        transform: translateY(-16px) scale(1.03);
+        box-shadow: 0 50px 100px rgba(6, 182, 212, 0.25);
+    }
+
+    /* ===============================
+   FOOTER (LIGHT & CLEAN)
+================================ */
+    .footer {
+        background: linear-gradient(180deg, #ecfeff, #f8fafc);
+        padding: 60px 0 30px;
+        text-align: center;
+    }
+
+    .footer p {
+        font-size: 13px;
+        color: #475569;
+    }
+
+    /* ===============================
+   ANIMATION
+================================ */
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ===============================
+   RESPONSIVE
+================================ */
+    @media(max-width:900px) {
+        .grid-3 {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-content h2 {
+            font-size: 32px;
+        }
+
+        nav a {
+            margin-left: 16px;
+        }
+    }
+</style>
+
+<body>
+
+    <header class="header">
+        <div class="container nav">
+
+            <img class="logo" src="../Images & Pdf/Logo_old.png" alt="logo">
+
+            <nav class="main-nav">
+
+                <div class="nav-item">
+                    <a href="./index.html">Home</a>
+                </div>
+
+                <div class="nav-item">
+                    <a href="about.html">About</a>
+                    <div class="dropdown">
+                        <a href="about.html#mission">Our Mission</a>
+                        <a href="about.html#vision">Our Vision</a>
+                        <a href="about.html#leadership">Leadership</a>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="products.html">Industries We Serve</a>
+                    <div class="dropdown">
+
+                        <div class="sub-item">
+                            <a href="products.html#oil-gas">Oil & Gas</a>
+                            <div class="sub-dropdown">
+                                <a href="#">Upstream Chemicals</a>
+                                <a href="#">Downstream Additives</a>
+                            </div>
+                        </div>
+
+                        <div class="sub-item">
+                            <a href="products.html#water-treatment">Water Treatment</a>
+                            <div class="sub-dropdown">
+                                <a href="#">RO Chemicals</a>
+                                <a href="#">Waste Water Solutions</a>
+                            </div>
+                        </div>
+
+                        <a href="products.html#specialty">Specialty Chemicals</a>
+                        <a href="products.html#polymers">Polymers</a>
+                        <a href="products.html#pharma">Pharmaceuticals</a>
+
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="global.html">Overview</a>
+                    <div class="dropdown">
+                        <a href="global.html#network">Our Network</a>
+                        <a href="global.html#presence">Global Presence</a>
+                        <a href="global.html#certifications">Certifications</a>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="./carrer.html">Career</a>
+                </div>
+
+                <div class="nav-item">
+                    <a href="./Contact.html">Contact</a>
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+
+
+    <section class="hero">
+        <div class="hero-slider">
+            <div class="slide active"
+                style="background-image:url('https://img.freepik.com/premium-photo/ecofriendly-factory-sustainable-operations-minimal-environmental-impact-nature-conservation-concept-ecofriendly-operations-sustainable-practices-environmental-impact_864588-150570.jpg')">
+            </div>
+            <div class="slide"
+                style="background-image:url('https://png.pngtree.com/thumb_back/fw800/background/20230718/pngtree-d-rendering-of-exterior-view-for-oil-refinery-chemical-plant-and-image_3911375.jpg')">
+            </div>
+            <div class="slide"
+                style="background-image:url('https://safety4sea.com/wp-content/uploads/2025/02/shutterstock_2311791641-1.jpg')">
+            </div>
+            <div class="slide"
+                style="background-image:url('https://img.freepik.com/premium-photo/chemical-industry-hd-8k-wallpaper-stock-photographic_1064748-15018.jpg')">
+            </div>
+        </div>
+
+        <div class="container hero-content">
+            <h2>Innovating Chemistry for a Sustainable World</h2>
+            <p>
+                Meiosis Chemicals is a globally trusted manufacturer of high-performance
+                specialty chemicals serving industries across continents.
+            </p>
+            <div class="hero-buttons">
+                <a href="products.html" class="btn primary">Know more about us</a>
+                <a href="contact.html" class="btn outline">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="stats">
+        <div class="container grid-3">
+            <div class="stat">
+                <h3>25+</h3>
+                <p>Years of Expertise</p>
+            </div>
+            <div class="stat">
+                <h3>30+</h3>
+                <p>Countries Served</p>
+            </div>
+            <div class="stat">
+                <h3>500+</h3>
+                <p>Global Clients</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-home">
+        <div class="container about-grid">
+            <div class="about-text">
+                <h2 class="section-title left">About Meiosis Chemicals</h2>
+                <p>
+                    <strong>Meiosis Chemicals Pvt. Ltd.</strong> is an organization committed to
+                    research & development, manufacturing, and product support for a wide
+                    spectrum of industries including <strong>oil & natural gas, water treatment,
+                        specialty chemicals, polymers, and pharmaceuticals</strong>.
+                </p>
+
+                <p>
+                    At Meiosis, we believe in the <strong>Power of Chemistry</strong>. Our focus lies
+                    in creating enduring products driven by high-quality innovation and
+                    efficient manufacturing processes, with the utmost concern for
+                    <strong>Environment, Health & Safety (EHS)</strong>.
+                </p>
+
+                <p>
+                    Our experienced professionals bring decades of expertise in research,
+                    development, and manufacturing of diverse chemical entities. As a
+                    <strong>Contract Research and Manufacturing Organization (CRMO)</strong>,
+                    we support petroleum, chemical, and pharmaceutical companies by
+                    offering committed intermediates and reliable technical support to
+                    enhance their product portfolios.
+                </p>
+            </div>
+
+            <div class="about-highlight">
+                <div class="highlight-box">
+                    <h3>Power of Chemistry</h3>
+                    <p>Innovation driven by science, sustainability, and responsibility.</p>
+                </div>
+                <div class="highlight-box">
+                    <h3>Sustainable Success</h3>
+                    <p>Environment, Health & Safety at the core of every process.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="meiosis-insights">
+        <div class="container">
+            <h2 class="section-title">Our Strengths</h2>
+
+            <div class="insight-grid">
+                <div class="insight-card">
+                    <h4>Integrated R&D & Manufacturing</h4>
+                    <p>
+                        Advanced research and development combined with efficient
+                        manufacturing processes to deliver consistent quality products.
+                    </p>
+                </div>
+
+                <div class="insight-card">
+                    <h4>Multi-Industry Expertise</h4>
+                    <p>
+                        Serving Oil & Gas, Water Treatment, Specialty Chemicals,
+                        Polymers and Pharmaceutical industries globally.
+                    </p>
+                </div>
+
+                <div class="insight-card">
+                    <h4>Environment, Health & Safety</h4>
+                    <p>
+                        Strong commitment towards EHS ensuring sustainable and
+                        responsible chemical manufacturing.
+                    </p>
+                </div>
+
+                <div class="insight-card">
+                    <h4>Experienced Professionals</h4>
+                    <p>
+                        Skilled manpower with years of expertise in development and
+                        manufacturing of complex chemical entities.
+                    </p>
+                </div>
+
+                <div class="insight-card">
+                    <h4>CRMO Capabilities</h4>
+                    <p>
+                        Contract research and manufacturing support for petroleum,
+                        chemical and pharmaceutical companies worldwide.
+                    </p>
+                </div>
+
+                <div class="insight-card">
+                    <h4>Sustainable Growth Focus</h4>
+                    <p>
+                        Enduring products developed with innovation-driven processes
+                        for long-term business success.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="why">
+        <div class="container">
+            <h2 class="section-title">Why Meiosis Chemicals</h2>
+            <div class="grid-3">
+                <div class="card">Advanced R&D Driven Manufacturing</div>
+                <div class="card">Strict Global Quality Compliance</div>
+                <div class="card">Sustainable & Ethical Practices</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+        </div>
+        <p class="copyright">Copyright© 2026 Meiosis Chemicals. All Rights Reserved | Code Universe Technology</p>
+    </footer>
+
+    <script>
+
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        // Initial
+        showSlide(currentSlide);
+
+        // Auto slide every 5 seconds
+        setInterval(nextSlide, 5000);
+
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const dropdownLinks = document.querySelectorAll(".dropdown a");
+
+            dropdownLinks.forEach(link => {
+                link.addEventListener("click", function () {
+
+                    const parent = this.closest(".nav-item");
+                    if (!parent) return;
+
+                    parent.classList.add("keep-open");
+
+                    setTimeout(() => {
+                        parent.classList.remove("keep-open");
+                    }, 2000); // 2 seconds open
+                });
+            });
+
+        });
+
+
+    </script>
+</body>
+
+</html>
